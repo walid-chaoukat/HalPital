@@ -1,8 +1,20 @@
 import React, { useContext, useState } from "react";
-import domain from "../backend/domain";
+// MOCK: Removed domain import
+// import domain from "../backend/domain";
 import { useAuthContext } from "./AuthApi";
-import { faL } from "@fortawesome/free-solid-svg-icons";
+// MOCK: Removed unused import
+// import { faL } from "@fortawesome/free-solid-svg-icons";
+
+// MOCK: Import mock data functions
+import {
+  getMockDoctors,
+  getMockSpecialties,
+  getMockDoctorAppointments,
+  getMockDoctorStats
+} from "../data/mockData";
+
 const DoctorContext = React.createContext();
+
 function DoctorApi({ children }) {
   const { userInfos } = useAuthContext();
   const [origin, setOrigin] = useState();
@@ -14,26 +26,24 @@ function DoctorApi({ children }) {
   const [stats, setStats] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
 
+  const [recentRequests, setRecentRequests] = useState(null);
+  const [upcomingAppointments, setUpcomingAppointments] = useState(null);
+
+  // MOCK: Get specialties now uses mock data
   const getSpecialties = async () => {
     try {
-      const response = await fetch(`http://${domain}:8000/specialties`);
-      if (!response.ok) {
-        throw new Error("Bad answer from server ~");
-      }
-      const answer = await response.json();
+      const answer = await getMockSpecialties();
       console.log(answer);
       setSpecialties(answer.specialties);
     } catch (err) {
       console.error(err);
     }
   };
+
+  // MOCK: Get doctors now uses mock data
   const getDoctors = async () => {
     try {
-      const response = await fetch(`http://${domain}:8000/doctors`);
-      if (!response.ok) {
-        throw new Error("Error while fetching doctors ~");
-      }
-      const answer = await response.json();
+      const answer = await getMockDoctors();
       setUsers(answer.users);
       setOrigin(answer.users);
     } catch (err) {
@@ -42,15 +52,11 @@ function DoctorApi({ children }) {
       setLoading(false);
     }
   };
+
+  // MOCK: Get doctor's appointments now uses mock data
   const getDoctorsAppointments = async () => {
     try {
-      const response = await fetch(
-        `http://${domain}:8000/appointments/doctor/${userInfos.id}`
-      );
-      if (!response.ok) {
-        throw new Error("Bad result");
-      }
-      const answer = await response.json();
+      const answer = await getMockDoctorAppointments(userInfos?.id);
       console.log(answer);
       setAppointments(answer.appointments);
     } catch (err) {
@@ -60,20 +66,18 @@ function DoctorApi({ children }) {
     }
   };
 
+  // MOCK: Get stats - mock implementation
   const getStats = async () => {
     try {
-      const response = await fetch(
-        `http://${domain}:8000/doctors/${userInfos.doctor.id}/stats`
-      );
-      if (!response.ok) {
-        throw new Error("Some error !");
-      }
-      const answer = await response.json();
-      console.log(answer);
+      const answer = await getMockDoctorStats(userInfos?.id);
+      setStats(answer.stats);
+      setUpcomingAppointments(answer.upcomingAppointments);
+      setRecentRequests(answer.recentRequests);
+      console.log("Mock stats loaded", answer);
     } catch (err) {
       console.error(err);
     } finally {
-      statsLoading(false);
+      setStatsLoading(false);
     }
   };
 
@@ -94,11 +98,14 @@ function DoctorApi({ children }) {
         getStats,
         statsLoading,
         stats,
+        recentRequests,
+        upcomingAppointments,
       }}
     >
       {children}
     </DoctorContext.Provider>
   );
 }
+
 export const useDoctorContext = () => useContext(DoctorContext);
 export default DoctorApi;

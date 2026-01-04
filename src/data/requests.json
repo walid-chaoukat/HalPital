@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "patient_id": 10,
+    "doctor_id": 2,
+    "status": "pending",
+    "appointmentDate": "2026-01-20T10:00:00.000000Z",
+    "created_at": "2026-01-02T08:00:00.000000Z",
+    "updated_at": "2026-01-02T08:00:00.000000Z",
+    "patientInfos": {
+      "patient": {
+        "id": 10,
+        "firstName": "John",
+        "lastName": "Doe"
+      },
+      "profile": {
+        "profilePicture": "https://i.pinimg.com/736x/8b/16/7a/8b167af653c2399dd93b952a48740620.jpg"
+      }
+    },
+    "doctorInfos": {
+      "doctor": {
+        "id": 2,
+        "firstName": "Bob",
+        "lastName": "Johnson",
+        "specialty": {
+          "name": "Cardiology"
+        }
+      },
+      "profile": {
+        "profilePicture": "https://i.pinimg.com/736x/15/10/16/15101613ffa5ebd066c76eb81523433d.jpg"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "patient_id": 11,
+    "doctor_id": 1,
+    "status": "pending",
+    "appointmentDate": "2026-01-22T14:00:00.000000Z",
+    "created_at": "2026-01-03T09:00:00.000000Z",
+    "updated_at": "2026-01-03T09:00:00.000000Z",
+    "patientInfos": {
+      "patient": {
+        "id": 11,
+        "firstName": "Jane",
+        "lastName": "Smith"
+      },
+      "profile": {
+        "profilePicture": "https://i.pinimg.com/736x/4c/85/31/4c8531dbc05c77cb7a5893297977ac89.jpg"
+      }
+    },
+    "doctorInfos": {
+      "doctor": {
+        "id": 1,
+        "firstName": "Alice",
+        "lastName": "Smith",
+        "specialty": {
+          "name": "Cardiology"
+        }
+      },
+      "profile": {
+        "profilePicture": "https://i.pinimg.com/736x/f2/aa/a6/f2aaa66093344d939e82576ff8913164.jpg"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "patient_id": 12,
+    "doctor_id": 4,
+    "status": "pending",
+    "appointmentDate": "2026-01-25T11:30:00.000000Z",
+    "created_at": "2026-01-04T10:00:00.000000Z",
+    "updated_at": "2026-01-04T10:00:00.000000Z",
+    "patientInfos": {
+      "patient": {
+        "id": 12,
+        "firstName": "Mike",
+        "lastName": "Wilson"
+      },
+      "profile": {
+        "profilePicture": "https://i.pinimg.com/736x/3f/94/70/3f9470b34a8e3f3e2b0f5e4a8ec3eaa9.jpg"
+      }
+    },
+    "doctorInfos": {
+      "doctor": {
+        "id": 4,
+        "firstName": "David",
+        "lastName": "Brown",
+        "specialty": {
+          "name": "Orthopedics"
+        }
+      },
+      "profile": {
+        "profilePicture": "https://i.pinimg.com/736x/44/36/d0/4436d0cc064673be0e448f91c849edcb.jpg"
+      }
+    }
+  }
+]

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAdminContext } from "../../contexts/AdminContext";
-import domain from "../../backend/domain";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../../backend/domain";
 
 const CanceledAppointments = () => {
   const { canceledAppointments, handleDeleteAppointment } = useAdminContext();
@@ -15,7 +16,9 @@ const CanceledAppointments = () => {
 
   // Function to format date
   const formatDate = (dateString) => {
+    if (!dateString) return "N/A";
     const date = new Date(dateString);
+    if (isNaN(date.getTime())) return "Invalid Date";
     return new Intl.DateTimeFormat("en-US", {
       month: "short",
       day: "numeric",
@@ -128,7 +131,7 @@ const CanceledAppointments = () => {
                       <div className="relative z-10 h-12 w-12 rounded-full overflow-hidden border-2 border-white dark:border-slate-800 shadow-md">
                         {patientInfos.profile?.profilePicture ? (
                           <img
-                            src={`http://${domain}:8000/storage/patients/${patientInfos.profile.profilePicture}`}
+                            src={patientInfos.profile.profilePicture}
                             alt={`${patientInfos.patient.firstName} ${patientInfos.patient.lastName}`}
                             className="h-full w-full object-cover"
                           />
@@ -144,7 +147,7 @@ const CanceledAppointments = () => {
                       <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-white dark:border-slate-800 shadow-md">
                         {doctorInfos.profile?.profilePicture ? (
                           <img
-                            src={`http://${domain}:8000/storage/doctors/${doctorInfos.profile.profilePicture}`}
+                            src={doctorInfos.profile.profilePicture}
                             alt={`Dr. ${doctorInfos.doctor.firstName} ${doctorInfos.doctor.lastName}`}
                             className="h-full w-full object-cover"
                           />

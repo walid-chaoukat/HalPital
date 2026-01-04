@@ -1,13 +1,28 @@
 import React, { useContext, useEffect, useState } from "react";
-import Cookies from "js-cookie";
-import domain from "../backend/domain";
+// MOCK: Removed Cookies import - not needed for mock auth
+// import Cookies from "js-cookie";
+// MOCK: Removed domain import - using mock data instead
+// import domain from "../backend/domain";
 import { useLocation, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+// MOCK: Removed toast import - keeping for UI feedback
+// import { toast } from "react-toastify";
 import { showToast } from "../ui/Toast";
 import { Loader } from "lucide-react";
 import { useAppContext } from "./AppApi";
 import { useTranslation } from "react-i18next";
+
+// MOCK: Import mock data functions
+import { 
+  getMockUser, 
+  mockLogin, 
+  mockLogout, 
+  mockSignup, 
+  mockForgotPassword, 
+  mockResetPassword 
+} from "../data/mockData";
+
 const AuthContext = React.createContext();
+
 function AuthApi({ children }) {
   const { themeToggle } = useAppContext();
   const { t } = useTranslation();
@@ -51,79 +66,61 @@ function AuthApi({ children }) {
 
   const [resetErrors, setResetErrors] = useState(baseReset);
   const [resetLoading, setResetLoading] = useState(null);
+
+  // MOCK: Removed getCsrfToken - not needed for mock
   const getCsrfToken = async () => {
-    await fetch(`http://${domain}:8000/sanctum/csrf-cookie`, {
-      method: "GET",
-      credentials: "include",
-    });
+    // MOCK: No-op, kept for API compatibility
+    return Promise.resolve();
   };
+
+  // MOCK: User function now uses mock data
   const user = async () => {
     try {
-      await getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/api/user`, {
-        method: "GET",
-        credentials: "include",
-        headers: {
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-      });
-      if (response.status == 401) {
+      const mockUser = await getMockUser();
+      if (mockUser) {
+        setIsLogged(true);
+        setUserInfos(mockUser);
+      } else {
         setIsLogged(false);
         setUserInfos(null);
-        setLoading(false);
-      } else if (response.status == 200) {
-        const answer = await response.json();
-        setIsLogged(true);
-        setUserInfos(answer);
-        setLoading(false);
       }
     } catch (err) {
       console.error(err);
-      setLoading(false);
     } finally {
       setLoading(false);
     }
   };
+
   const location = useLocation();
   const from = location?.state?.from?.pathname || "/";
+
   useEffect(() => {
     user();
   }, []);
+
+  // MOCK: Login function now uses mock data
   const login = async (credentials) => {
     setLoginLoading(true);
     try {
-      await getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/login`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify(credentials),
-      });
+      const result = await mockLogin(credentials);
 
-      if (response.status === 422) {
-        const answer = await response.json();
-        setLoginErrors(answer.errors);
+      if (result.status === 422) {
+        setLoginErrors(result.errors);
         setIsLogged(false);
         setUserInfos(null);
       }
-      if (response.status === 200) {
-        const answer = await response.json();
+      if (result.status === 200) {
         setIsLogged(true);
-        setUserInfos(answer.user);
+        setUserInfos(result.user);
         console.log(from);
 
-        if (answer.user.role_id === 2) {
+        if (result.user.role_id === 2) {
           navigate("/doctor");
           return;
-        } else if (answer.user.role_id === 3) {
+        } else if (result.user.role_id === 3) {
           navigate("/admin");
           return;
-        } else if (answer.user.role_id === 1) {
+        } else if (result.user.role_id === 1) {
           navigate(from, { replace: true });
           return;
         }
@@ -134,22 +131,12 @@ function AuthApi({ children }) {
       setLoginLoading(false);
     }
   };
+
+  // MOCK: Logout function now uses mock data
   const logout = async () => {
     setLogoutLoading(true);
     try {
-      await getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/logout`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-      });
-      if (!response.ok) {
-        throw new Error("Logout error occured ~");
-      }
+      await mockLogout();
       setIsLogged(false);
       setUserInfos(null);
       navigate("/login");
@@ -160,30 +147,20 @@ function AuthApi({ children }) {
     }
   };
 
+  // MOCK: Signup function now uses mock data
   const signup = async (credentials) => {
     setSignupLoading(true);
     try {
-      await getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/register`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify(credentials),
-      });
-      if (response.status == 422) {
-        const answer = await response.json();
-        setSignupErrors(answer.errors);
+      const result = await mockSignup(credentials);
+      
+      if (result.status === 422) {
+        setSignupErrors(result.errors);
         setIsLogged(false);
         setUserInfos(null);
       }
-      if (response.status == 200) {
-        const answer = await response.json();
+      if (result.status === 200) {
         setIsLogged(true);
-        setUserInfos(answer.user);
+        setUserInfos(result.user);
         navigate("/appointments");
       } else {
         setIsLogged(false);
@@ -196,27 +173,17 @@ function AuthApi({ children }) {
     }
   };
 
+  // MOCK: Email function now uses mock data
   const email = async (credentials) => {
     setEmailLoading(true);
     try {
-      getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/forgot-password`, {
-        method: "POSt",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify(credentials),
-      });
-      if (response.status === 422) {
-        const answer = await response.json();
-        setEmailErrors(answer.errors);
+      const result = await mockForgotPassword(credentials);
+      
+      if (result.status === 422) {
+        setEmailErrors(result.errors);
       }
-      if (response.status === 200) {
-        const answer = await response.json();
-        setEmailSuccess(answer.status);
+      if (result.status === 200) {
+        setEmailSuccess("Password reset link sent to your email!");
       }
     } catch (err) {
       console.error(err);
@@ -225,57 +192,29 @@ function AuthApi({ children }) {
     }
   };
 
+  // MOCK: Reset function now uses mock data
   const reset = async (credentials) => {
     setResetLoading(true);
     try {
-      getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/reset-password`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify(credentials),
-      });
-      if (response.status == 422) {
-        const answer = await response.json();
-        if (answer.errors.email) {
-          showToast(
-            "warning",
-            t("password.notifications.title"),
-            t("password.notifications.email_error", { message: answer.message })
-          );
-          setTimeout(() => {
-            navigate("/email");
-          }, 2000);
-        } else if (answer.errors.password) {
-          setResetErrors({
-            ...resetErrors,
-            password: answer.errors.password[0],
-          });
-        }
-      }
-      if (response.status == 200) {
-        const answer = await response.json();
+      const result = await mockResetPassword(credentials);
+      
+      if (result.status === 200) {
         showToast(
           "success",
           t("password.notifications.title"),
-          t("password.notifications.success", { message: answer.message })
+          t("password.notifications.success", { message: result.message })
         );
         setTimeout(() => {
           navigate("/login");
         }, 2000);
       }
-      const answer = await response.json();
-      console.log(answer);
     } catch (err) {
       console.error(err);
     } finally {
       setResetLoading(false);
     }
   };
+
   return (
     <AuthContext.Provider
       value={{
@@ -329,5 +268,6 @@ function AuthApi({ children }) {
     </AuthContext.Provider>
   );
 }
+
 export const useAuthContext = () => useContext(AuthContext);
 export default AuthApi;

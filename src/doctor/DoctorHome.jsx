@@ -11,8 +11,11 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { useNavigate } from "react-router-dom";
+
 export default function DoctorHome() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -130,11 +133,17 @@ export default function DoctorHome() {
               data-aos-duration="1000"
               data-aos-delay="600"
             >
-              <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-teal-400 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+              <button 
+                onClick={() => navigate("/doctor/appointments")}
+                className="px-6 py-3 bg-gradient-to-r from-blue-500 to-teal-400 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+              >
                 {t("doctor_home.hero.buttons.view_appointments")}
               </button>
-              <button className="px-6 py-3 bg-white border-2 border-teal-500 text-teal-600 font-medium rounded-lg shadow hover:shadow-md transform hover:scale-105 transition-all duration-300">
-                {t("doctor_home.hero.buttons.patient_records")}
+              <button 
+                onClick={() => navigate("/doctor/dashboard")}
+                className="px-6 py-3 bg-white border-2 border-teal-500 text-teal-600 font-medium rounded-lg shadow hover:shadow-md transform hover:scale-105 transition-all duration-300"
+              >
+                Dashboard
               </button>
             </div>
           </div>

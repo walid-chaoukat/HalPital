@@ -2,8 +2,11 @@ import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useDoctorContext } from "../contexts/DoctorApi";
 import { useAppContext } from "../contexts/AppApi";
-import domain from "../backend/domain";
-import Cookies from "js-cookie";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../backend/domain";
+// MOCK: Removed Cookies import - not needed for mock
+// import Cookies from "js-cookie";
+import { mockDeclineDoctorRequest } from "../data/mockData";
 
 function Appointments() {
   const { t } = useTranslation();
@@ -19,20 +22,8 @@ function Appointments() {
       appointments.filter((appointment) => appointment.id !== id)
     );
     try {
-      const response = await fetch(`http://${domain}:8000/requests`, {
-        method: "DELETE",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          "Content-Accept": "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify({ id: id }),
-      });
-      if (!response.ok) {
-        throw new Error("Deleting Problem occurred ~");
-      }
-      const answer = await response.json();
+      // MOCK: Using mock function instead of backend fetch
+      const answer = await mockDeclineDoctorRequest();
       console.log(answer);
     } catch (err) {
       console.error(err);
@@ -199,7 +190,7 @@ function Appointments() {
                             <img
                               src={
                                 appointment.doctorInfos?.profile?.profilePicture
-                                  ? `http://${domain}:8000/storage/doctors/${appointment.doctorInfos.profile.profilePicture}`
+                                  ? appointment.doctorInfos.profile.profilePicture
                                   : "https://i.pinimg.com/736x/83/bc/8b/83bc8b88cf6bc4b4e04d153a418cde62.jpg"
                               }
                               alt={t("doctor_appointments.doctor_image_alt")}
@@ -268,7 +259,7 @@ function Appointments() {
                               src={
                                 appointment.patientInfos?.profile
                                   ?.profilePicture
-                                  ? `http://${domain}:8000/storage/patients/${appointment.patientInfos.profile.profilePicture}`
+                                  ? appointment.patientInfos.profile.profilePicture
                                   : "https://i.pinimg.com/736x/83/bc/8b/83bc8b88cf6bc4b4e04d153a418cde62.jpg"
                               }
                               alt={t("doctor_appointments.patient_image_alt")}

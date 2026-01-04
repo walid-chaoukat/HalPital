@@ -2,12 +2,15 @@ import React, { useEffect, useState } from "react";
 import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import "react-phone-number-input/style.css";
-import Cookies from "js-cookie";
+// MOCK: Removed Cookies import - not needed for mock
+// import Cookies from "js-cookie";
 import { useAuthContext } from "../contexts/AuthApi";
 import { useAppContext } from "../contexts/AppApi";
-import domain from "../backend/domain";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../backend/domain";
 import AOS from "aos";
 import { useTranslation } from "react-i18next";
+import { mockUpdateProfile, getMockUserById } from "../data/mockData";
 
 function EditProfile() {
   const { t } = useTranslation();
@@ -43,25 +46,31 @@ function EditProfile() {
 
   // Load user profile data
   useEffect(() => {
-    if (!userInfos) {
-      navigate("/login");
-      return;
-    }
-    if (userInfos && userInfos.profile) {
-      setPreview(
-        `http://${domain}:8000/storage/${
-          userInfos.role_id == 1 ? "patients" : "doctors"
-        }/${userInfos.profile.profilePicture}`
-      );
-      setCredentials({
-        ...credentials,
-        bio: userInfos.profile.bio,
-        phoneNumber: userInfos.profile.phoneNumber,
-        address: userInfos.profile.address,
-      });
-      setPhone(userInfos.profile.phoneNumber || "");
-    }
-  }, [userInfos, navigate]);
+    const fetchUser = async () => {
+      let targetUser = null;
+      if (id) {
+        // If ID is provided in URL, fetch that user (admin mode)
+        const response = await getMockUserById(id);
+        targetUser = response.user;
+      } else if (userInfos) {
+        // Otherwise use the currently logged-in user
+        targetUser = userInfos;
+      }
+
+      if (targetUser && targetUser.profile) {
+        setPreview(targetUser.profile.profilePicture);
+        setCredentials({
+          ...credentials,
+          bio: targetUser.profile.bio || "",
+          phoneNumber: targetUser.profile.phoneNumber || "",
+          address: targetUser.profile.address || "",
+        });
+        setPhone(targetUser.profile.phoneNumber || "");
+      }
+    };
+
+    fetchUser();
+  }, [id, userInfos, navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -107,19 +116,8 @@ function EditProfile() {
     setLoading(true);
     try {
       getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/profiles/${id}`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: formData,
-      });
-      if (!response.ok) {
-        throw new Error(t("edit_profile.errors.update_failed"));
-      }
-      await response.json();
+      // MOCK: Using mock function instead of backend fetch
+      await mockUpdateProfile();
       navigate(`/profile/${userInfos.id}`);
     } catch (err) {
       console.error(err);
@@ -453,9 +451,11 @@ function EditProfile() {
                 >
                   <Link
                     to={
-                      userInfos.role_id == 1
+                      userInfos?.role_id == 1
                         ? `/profile/${userInfos?.id}`
-                        : `/doctor/profile/${userInfos?.id}`
+                        : userInfos?.role_id == 2 
+                        ? `/doctor/profile/${userInfos?.id}`
+                        : "/"
                     }
                     className="flex-1"
                   >

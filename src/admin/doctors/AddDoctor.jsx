@@ -2,9 +2,12 @@ import React, { useState } from "react";
 import { useAdminContext } from "../../contexts/AdminContext";
 import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
-import Cookies from "js-cookie";
-import domain from "../../backend/domain";
+// MOCK: Removed Cookies import - not needed for mock
+// import Cookies from "js-cookie";
+// MOCK: Removed domain import
+// import domain from "../../backend/domain";
 import { useNavigate } from "react-router-dom";
+import { mockAddDoctor } from "../../data/mockData";
 
 function AddDoctor() {
   const {
@@ -144,31 +147,18 @@ function AddDoctor() {
     //   console.log(`${key}: ${value}`);
     // }
 
+    // MOCK: Using mock function instead of backend fetch
     try {
       setIsAdding(true);
-      const response = await fetch(`http://${domain}:8000/doctors`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: formData,
-      });
+      const result = await mockAddDoctor(formData);
 
-      if (response.status === 422) {
-        console.log("It happend");
-        const answer = await response.json();
-        setAddingErrors(() => answer.errors);
-      }
-      if (response.status === 200) {
+      if (result.status === 200) {
         setCredentials(base);
         setFetchDepend(!fetchDepend);
         navigate("/admin/doctors");
       }
 
-      const answer = await response.json();
-      console.log(answer);
+      console.log(result);
     } catch (err) {
       console.error(err);
     } finally {

@@ -89,7 +89,7 @@ const DoctorLayout = ({ children }) => {
                 },
                 {
                   name: t("doctor_layout.nav.dashboard"),
-                  path: "/doctor/dashbord",
+                  path: "/doctor/dashboard",
                   icon: "fa-chart-bar",
                 },
               ].map(({ name, path, icon }) => (
@@ -202,7 +202,7 @@ const DoctorLayout = ({ children }) => {
               },
               {
                 name: t("doctor_layout.nav.dashboard"),
-                path: "/doctor/dashbord",
+                path: "/doctor/dashboard",
                 icon: "fa-chart-bar",
               },
             ].map(({ name, path, icon }) => (

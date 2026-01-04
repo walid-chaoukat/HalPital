@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { useAdminContext } from "../../contexts/AdminContext";
 import { Link, useNavigate } from "react-router-dom";
-import domain from "../../backend/domain";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../../backend/domain";
 
 function ManageDoctors() {
   const { allDoctors, doctors, setDoctors, removeUser } = useAdminContext();
@@ -174,7 +175,7 @@ function ManageDoctors() {
                       <div className="flex items-center">
                         <div className="flex-shrink-0 h-10 w-10 rounded-full bg-white border-2 border-teal-400 dark:border-teal-600 overflow-hidden shadow-md">
                           <img
-                            src={`http://${domain}:8000/storage/doctors/${user.profile.profilePicture}`}
+                            src={user.profile.profilePicture}
                             alt=""
                           />
                         </div>

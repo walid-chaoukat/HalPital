@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { useBookingContext } from "../contexts/BookingApi";
 import { useAppContext } from "../contexts/AppApi";
-import domain from "../backend/domain";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../backend/domain";
 import AOS from "aos";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -116,7 +117,7 @@ function Booking() {
                         <div className="relative">
                           <div className="p-1 bg-white dark:bg-slate-700 rounded-full shadow-md">
                             <img
-                              src={`http://${domain}:8000/storage/doctors/${appointment.profilePicture}`}
+                              src={appointment.profilePicture}
                               alt={t("booking.appointment.image_alt", {
                                 firstName: appointment.firstName,
                                 lastName: appointment.lastName,

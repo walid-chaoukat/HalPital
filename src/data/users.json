@@ -1,0 +1,454 @@
+{
+  "doctors": [
+    {
+      "id": 2,
+      "email": "alice@gmail.com",
+      "role_id": 2,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:03:59.000000Z",
+      "updated_at": "2025-12-12T13:03:59.000000Z",
+      "doctor": {
+        "id": 1,
+        "firstName": "Alice",
+        "lastName": "Smith",
+        "user_id": 2,
+        "specialty_id": 1,
+        "licenseNumber": "CBZ5JV1N",
+        "yearsExperience": 17,
+        "available": 1,
+        "created_at": "2025-12-12T13:03:59.000000Z",
+        "updated_at": "2025-12-12T13:03:59.000000Z",
+        "specialty": {
+          "id": 1,
+          "name": "Cardiology",
+          "description": "Specializes in diagnosing and treating heart and cardiovascular diseases."
+        }
+      },
+      "profile": {
+        "id": 1,
+        "profilePicture": "https://i.pinimg.com/736x/f2/aa/a6/f2aaa66093344d939e82576ff8913164.jpg",
+        "bio": "Experienced cardiologist with expertise in heart disease prevention and treatment.",
+        "phoneNumber": "+1 555-0101",
+        "address": "123 Medical Center Dr",
+        "user_id": 2,
+        "created_at": "2025-12-12T13:03:59.000000Z",
+        "updated_at": "2025-12-12T13:03:59.000000Z"
+      }
+    },
+    {
+      "id": 3,
+      "email": "bob@gmail.com",
+      "role_id": 2,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:04:00.000000Z",
+      "updated_at": "2025-12-12T13:04:00.000000Z",
+      "doctor": {
+        "id": 2,
+        "firstName": "Bob",
+        "lastName": "Johnson",
+        "user_id": 3,
+        "specialty_id": 1,
+        "licenseNumber": "M0KLLZJT",
+        "yearsExperience": 11,
+        "available": 1,
+        "specialty": {
+          "id": 1,
+          "name": "Cardiology",
+          "description": "Specializes in diagnosing and treating heart and cardiovascular diseases."
+        }
+      },
+      "profile": {
+        "id": 2,
+        "profilePicture": "https://i.pinimg.com/736x/15/10/16/15101613ffa5ebd066c76eb81523433d.jpg",
+        "bio": "Dedicated cardiologist focused on interventional procedures.",
+        "phoneNumber": "+1 555-0102",
+        "address": "456 Heart Hospital Ave",
+        "user_id": 3
+      }
+    },
+    {
+      "id": 4,
+      "email": "carol@gmail.com",
+      "role_id": 2,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:04:01.000000Z",
+      "updated_at": "2025-12-12T13:04:01.000000Z",
+      "doctor": {
+        "id": 3,
+        "firstName": "Carol",
+        "lastName": "Williams",
+        "user_id": 4,
+        "specialty_id": 2,
+        "licenseNumber": "OLTA65R4",
+        "yearsExperience": 28,
+        "available": 1,
+        "specialty": {
+          "id": 2,
+          "name": "Orthopedics",
+          "description": "Focuses on the musculoskeletal system, including bones, joints, and muscles."
+        }
+      },
+      "profile": {
+        "id": 3,
+        "profilePicture": "https://i.pinimg.com/736x/bf/c4/88/bfc48857774a0d4862d71dbbf4f108de.jpg",
+        "bio": "Orthopedic surgeon specializing in joint replacement and sports injuries.",
+        "phoneNumber": "+1 555-0103",
+        "address": "789 Bone Care Blvd",
+        "user_id": 4
+      }
+    },
+    {
+      "id": 5,
+      "email": "david@gmail.com",
+      "role_id": 2,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:04:02.000000Z",
+      "updated_at": "2025-12-12T13:04:02.000000Z",
+      "doctor": {
+        "id": 4,
+        "firstName": "David",
+        "lastName": "Brown",
+        "user_id": 5,
+        "specialty_id": 2,
+        "licenseNumber": "5AVBJA9N",
+        "yearsExperience": 8,
+        "available": 1,
+        "specialty": {
+          "id": 2,
+          "name": "Orthopedics",
+          "description": "Focuses on the musculoskeletal system, including bones, joints, and muscles."
+        }
+      },
+      "profile": {
+        "id": 4,
+        "profilePicture": "https://i.pinimg.com/736x/44/36/d0/4436d0cc064673be0e448f91c849edcb.jpg",
+        "bio": "Young orthopedic specialist with focus on minimally invasive techniques.",
+        "phoneNumber": "+1 555-0104",
+        "address": "321 Ortho Lane",
+        "user_id": 5
+      }
+    },
+    {
+      "id": 6,
+      "email": "eve@gmail.com",
+      "role_id": 2,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:04:03.000000Z",
+      "updated_at": "2025-12-12T13:04:03.000000Z",
+      "doctor": {
+        "id": 5,
+        "firstName": "Eve",
+        "lastName": "Jones",
+        "user_id": 6,
+        "specialty_id": 3,
+        "licenseNumber": "OC1CT6CJ",
+        "yearsExperience": 22,
+        "available": 1,
+        "specialty": {
+          "id": 3,
+          "name": "Pediatrics",
+          "description": "Specializes in the health and treatment of infants, children, and adolescents."
+        }
+      },
+      "profile": {
+        "id": 5,
+        "profilePicture": "https://i.pinimg.com/736x/02/43/0b/02430be183e4b16a9c0174e7a2f683bd.jpg",
+        "bio": "Pediatrician with over two decades of experience caring for children.",
+        "phoneNumber": "+1 555-0105",
+        "address": "654 Kids Health Way",
+        "user_id": 6
+      }
+    },
+    {
+      "id": 7,
+      "email": "frank@gmail.com",
+      "role_id": 2,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:04:04.000000Z",
+      "updated_at": "2025-12-12T13:04:04.000000Z",
+      "doctor": {
+        "id": 6,
+        "firstName": "Frank",
+        "lastName": "Garcia",
+        "user_id": 7,
+        "specialty_id": 4,
+        "licenseNumber": "CLRVQUNK",
+        "yearsExperience": 15,
+        "available": 0,
+        "specialty": {
+          "id": 4,
+          "name": "Dermatology",
+          "description": "Focuses on the skin, hair, and nails, diagnosing and treating various skin conditions."
+        }
+      },
+      "profile": {
+        "id": 6,
+        "profilePicture": "https://i.pinimg.com/736x/a7/fe/61/a7fe61399927da8077bcf27c7caa9f7c.jpg",
+        "bio": "Dermatologist specializing in cosmetic and medical skin treatments.",
+        "phoneNumber": "+1 555-0106",
+        "address": "987 Skin Care Plaza",
+        "user_id": 7
+      }
+    },
+    {
+      "id": 8,
+      "email": "grace@gmail.com",
+      "role_id": 2,
+      "doctor": {
+        "id": 7,
+        "firstName": "Grace",
+        "lastName": "Hopper",
+        "user_id": 8,
+        "specialty_id": 5,
+        "licenseNumber": "GH77292",
+        "yearsExperience": 20,
+        "available": 1,
+        "specialty": {
+          "id": 5,
+          "name": "Neurology",
+          "description": "Deals with disorders of the nervous system."
+        }
+      },
+      "profile": {
+        "id": 7,
+        "profilePicture": "https://i.pinimg.com/736x/6b/1b/6b/6b1b6b5b5b5b5b5b5b5b5b5b5b5b5b5b.jpg",
+        "bio": "Expert in neurological disorders and cognitive health.",
+        "phoneNumber": "+1 555-0107",
+        "address": "123 Brain Ave",
+        "user_id": 8
+      }
+    },
+    {
+      "id": 9,
+      "email": "hank@gmail.com",
+      "role_id": 2,
+      "doctor": {
+        "id": 8,
+        "firstName": "Hank",
+        "lastName": "Pym",
+        "user_id": 9,
+        "specialty_id": 6,
+        "licenseNumber": "HP88303",
+        "yearsExperience": 35,
+        "available": 1,
+        "specialty": {
+          "id": 6,
+          "name": "General Medicine",
+          "description": "Comprehensive medical care for patients of all ages."
+        }
+      },
+      "profile": {
+        "id": 8,
+        "profilePicture": "https://i.pinimg.com/736x/2a/3b/4c/2a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p.jpg",
+        "bio": "Veteran general practitioner with a holistic approach to patient care.",
+        "phoneNumber": "+1 555-0108",
+        "address": "777 Health Circle",
+        "user_id": 9
+      }
+    },
+    {
+       "id": 20,
+       "email": "ivy@gmail.com",
+       "role_id": 2,
+       "doctor": {
+         "id": 9,
+         "firstName": "Ivy",
+         "lastName": "Pepper",
+         "user_id": 20,
+         "specialty_id": 3,
+         "licenseNumber": "IP99404",
+         "yearsExperience": 12,
+         "available": 1,
+         "specialty": {
+           "id": 3,
+           "name": "Pediatrics",
+           "description": "Specializes in the health and treatment of infants, children, and adolescents."
+         }
+       },
+       "profile": {
+         "id": 9,
+         "profilePicture": "https://i.pinimg.com/736x/a1/b2/c3/a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6.jpg",
+         "bio": "Compassionate pediatrician dedicated to pediatric wellness.",
+         "phoneNumber": "+1 555-0109",
+         "address": "101 Child Ave",
+         "user_id": 20
+       }
+    }
+  ],
+  "patients": [
+    {
+      "id": 10,
+      "email": "patient@test.com",
+      "role_id": 1,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:05:00.000000Z",
+      "updated_at": "2025-12-12T13:05:00.000000Z",
+      "patient": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "user_id": 10,
+        "birthDate": "1990-05-15",
+        "gender": "male",
+        "created_at": "2025-12-12T13:05:00.000000Z",
+        "updated_at": "2025-12-12T13:05:00.000000Z"
+      },
+      "profile": {
+        "id": 10,
+        "profilePicture": "https://i.pinimg.com/736x/8b/16/7a/8b167af653c2399dd93b952a48740620.jpg",
+        "bio": null,
+        "phoneNumber": "+1 555-0201",
+        "address": "100 Patient St",
+        "user_id": 10
+      }
+    },
+    {
+      "id": 11,
+      "email": "jane@test.com",
+      "role_id": 1,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:05:01.000000Z",
+      "updated_at": "2025-12-12T13:05:01.000000Z",
+      "patient": {
+        "id": 2,
+        "firstName": "Jane",
+        "lastName": "Smith",
+        "user_id": 11,
+        "birthDate": "1985-08-22",
+        "gender": "female"
+      },
+      "profile": {
+        "id": 11,
+        "profilePicture": "https://i.pinimg.com/736x/4c/85/31/4c8531dbc05c77cb7a5893297977ac89.jpg",
+        "bio": null,
+        "phoneNumber": "+1 555-0202",
+        "address": "200 Health Ave",
+        "user_id": 11
+      }
+    },
+    {
+      "id": 12,
+      "email": "mike@test.com",
+      "role_id": 1,
+      "email_verified_at": null,
+      "created_at": "2025-12-12T13:05:02.000000Z",
+      "updated_at": "2025-12-12T13:05:02.000000Z",
+      "patient": {
+        "id": 3,
+        "firstName": "Mike",
+        "lastName": "Wilson",
+        "user_id": 12,
+        "birthDate": "1978-03-10",
+        "gender": "male"
+      },
+      "profile": {
+        "id": 12,
+        "profilePicture": "https://i.pinimg.com/736x/3f/94/70/3f9470b34a8e3f3e2b0f5e4a8ec3eaa9.jpg",
+        "bio": null,
+        "phoneNumber": "+1 555-0203",
+        "address": "300 Wellness Blvd",
+        "user_id": 12
+      }
+    },
+    {
+      "id": 13,
+      "email": "sarah@test.com",
+      "role_id": 1,
+      "patient": {
+        "id": 4,
+        "firstName": "Sarah",
+        "lastName": "Connor",
+        "user_id": 13,
+        "birthDate": "1980-11-12",
+        "gender": "female"
+      },
+      "profile": {
+        "id": 13,
+        "profilePicture": "https://i.pinimg.com/736x/2c/3d/4e/2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7.jpg",
+        "bio": "Recovering from knee surgery.",
+        "phoneNumber": "+1 555-0204",
+        "address": "404 Future Way",
+        "user_id": 13
+      }
+    },
+    {
+      "id": 14,
+      "email": "bruce@test.com",
+      "role_id": 1,
+      "patient": {
+        "id": 5,
+        "firstName": "Bruce",
+        "lastName": "Wayne",
+        "user_id": 14,
+        "birthDate": "1975-02-19",
+        "gender": "male"
+      },
+      "profile": {
+        "id": 14,
+        "profilePicture": "https://i.pinimg.com/736x/5a/6b/7c/5a6b7c8d9e0f1a2b3c4d5e6f7g8h9i0j.jpg",
+        "bio": "Billionaire philanthropist with a high-stress lifestyle.",
+        "phoneNumber": "+1 555-0205",
+        "address": "1007 Mountain Dr",
+        "user_id": 14
+      }
+    },
+    {
+      "id": 15,
+      "email": "clark@test.com",
+      "role_id": 1,
+      "patient": {
+        "id": 6,
+        "firstName": "Clark",
+        "lastName": "Kent",
+        "user_id": 15,
+        "birthDate": "1978-06-18",
+        "gender": "male"
+      },
+      "profile": {
+        "id": 15,
+        "profilePicture": "https://i.pinimg.com/736x/8a/9b/0c/8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d.jpg",
+        "bio": "Occasional back pain from long hours at the Daily Planet.",
+        "phoneNumber": "+1 555-0206",
+        "address": "344 Clinton St",
+        "user_id": 15
+      }
+    },
+    {
+      "id": 16,
+      "email": "diana@test.com",
+      "role_id": 1,
+      "patient": {
+        "id": 7,
+        "firstName": "Diana",
+        "lastName": "Prince",
+        "user_id": 16,
+        "birthDate": "1985-03-22",
+        "gender": "female"
+      },
+      "profile": {
+        "id": 16,
+        "profilePicture": "https://i.pinimg.com/736x/0a/1b/2c/0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p.jpg",
+        "bio": "Museum curator with an interest in orthopedics.",
+        "phoneNumber": "+1 555-0207",
+        "address": "1 Gateway Center",
+        "user_id": 16
+      }
+    }
+  ],
+  "admin": {
+    "id": 1,
+    "email": "admin@walhealth.com",
+    "role_id": 3,
+    "email_verified_at": "2025-12-12T13:03:00.000000Z",
+    "created_at": "2025-12-12T13:03:00.000000Z",
+    "updated_at": "2025-12-12T13:03:00.000000Z",
+    "profile": {
+      "id": 100,
+      "profilePicture": "https://i.pinimg.com/736x/a8/57/00/a85700f3c614f6313750b9d8c49e0a84.jpg",
+      "bio": "System Administrator",
+      "phoneNumber": "+1 555-0001",
+      "address": "WalHealth HQ",
+      "user_id": 1
+    }
+  }
+}

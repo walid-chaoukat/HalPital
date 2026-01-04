@@ -35,6 +35,7 @@ import ManageDoctors from "./admin/doctors/ManageDoctors";
 import AddDoctor from "./admin/doctors/AddDoctor";
 import DoctorShow from "./admin/doctors/DoctorShow";
 import ManagePatients from "./admin/patients/ManagePatients";
+import AddPatient from "./admin/patients/AddPatient";
 import EditDoctor from "./doctor/EditDoctor";
 import Analystics from "./admin/charts/Analystics";
 import IsAdmin from "./Routes/IsAdmin";
@@ -132,7 +133,7 @@ function App() {
                         element={<Appointments />}
                       />
                       <Route
-                        path="/doctor/dashbord"
+                        path="/doctor/dashboard"
                         element={<DoctorDashboard />}
                       />
                       <Route path="/doctor/profile/:id" element={<Profile />} />
@@ -185,6 +186,18 @@ function App() {
                       <Route
                         path="/admin/patients"
                         element={<ManagePatients />}
+                      />
+                      <Route
+                        path="/admin/patients/:id"
+                        element={<Profile />}
+                      />
+                      <Route
+                        path="/admin/patients/edit/:id"
+                        element={<EditProfile />}
+                      />
+                      <Route
+                        path="/admin/patients/add"
+                        element={<AddPatient />}
                       />
                       <Route
                         path="/admin/reports/analytics"

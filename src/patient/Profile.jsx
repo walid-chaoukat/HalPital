@@ -15,9 +15,11 @@ import {
   Clock,
 } from "lucide-react";
 import BookingApi, { useBookingContext } from "../contexts/BookingApi";
-import domain from "../backend/domain";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../backend/domain";
 import NotFound from "./NotFound";
 import AOS from "aos";
+import { getMockUserById } from "../data/mockData";
 
 function Profile() {
   const { t } = useTranslation();
@@ -51,11 +53,8 @@ function Profile() {
   useEffect(() => {
     const getUser = async () => {
       try {
-        const response = await fetch(`http://${domain}:8000/users/${id}`);
-        if (!response.ok) {
-          throw new Error("Bad answe ~");
-        }
-        const answer = await response.json();
+        // MOCK: Using mock function instead of backend fetch
+        const answer = await getMockUserById(id);
         setUser(answer.user);
       } catch (err) {
         console.error(err);
@@ -162,9 +161,7 @@ function Profile() {
               >
                 <div className="relative p-1 bg-white dark:bg-slate-800 rounded-full transition-transform hover:scale-105 duration-300">
                   <img
-                    src={`http://${domain}:8000/storage/${
-                      user.role_id === 1 ? "patients" : "doctors"
-                    }/${user?.profile?.profilePicture}`}
+                    src={user?.profile?.profilePicture}
                     alt={t("profile.image_alt")}
                     className="w-36 h-36 object-cover rounded-full border-2 border-teal-500 dark:border-teal-400"
                   />

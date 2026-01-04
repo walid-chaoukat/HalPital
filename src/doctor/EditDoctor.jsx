@@ -4,7 +4,8 @@ import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { useParams } from "react-router-dom";
 import { useAdminContext } from "../contexts/AdminContext";
-import domain from "../backend/domain";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../backend/domain";
 
 function EditDoctor() {
   const { id } = useParams();
@@ -176,8 +177,9 @@ function EditDoctor() {
         profilePicture: null,
       });
       setLoading(false);
+      // MOCK: Using direct URL from mock data
       setPreview(
-        `http://${domain}:8000/storage/doctors/${doctorToFind.profile.profilePicture}`
+        doctorToFind.profile.profilePicture
       );
     }
   }, [allDoctors]);

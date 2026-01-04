@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Cardiology",
+    "description": "Specializes in diagnosing and treating heart and cardiovascular diseases.",
+    "created_at": "2025-12-12T13:03:49.000000Z",
+    "updated_at": "2025-12-12T13:03:49.000000Z"
+  },
+  {
+    "id": 2,
+    "name": "Orthopedics",
+    "description": "Focuses on the musculoskeletal system, including bones, joints, and muscles.",
+    "created_at": "2025-12-12T13:03:49.000000Z",
+    "updated_at": "2025-12-12T13:03:49.000000Z"
+  },
+  {
+    "id": 3,
+    "name": "Pediatrics",
+    "description": "Specializes in the health and treatment of infants, children, and adolescents.",
+    "created_at": "2025-12-12T13:03:49.000000Z",
+    "updated_at": "2025-12-12T13:03:49.000000Z"
+  },
+  {
+    "id": 4,
+    "name": "Dermatology",
+    "description": "Focuses on the skin, hair, and nails, diagnosing and treating various skin conditions.",
+    "created_at": "2025-12-12T13:03:49.000000Z",
+    "updated_at": "2025-12-12T13:03:49.000000Z"
+  },
+  {
+    "id": 5,
+    "name": "Neurology",
+    "description": "Deals with disorders of the nervous system, including the brain, spinal cord, and nerves.",
+    "created_at": "2025-12-12T13:03:49.000000Z",
+    "updated_at": "2025-12-12T13:03:49.000000Z"
+  },
+  {
+    "id": 6,
+    "name": "General Medicine",
+    "description": "Offers comprehensive care and treatment for a wide range of conditions affecting the body.",
+    "created_at": "2025-12-12T13:03:49.000000Z",
+    "updated_at": "2025-12-12T13:03:49.000000Z"
+  }
+]

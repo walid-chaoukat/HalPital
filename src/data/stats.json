@@ -1,0 +1,24 @@
+{
+  "stats": [
+    { "month": "Jan", "total": 45 },
+    { "month": "Feb", "total": 52 },
+    { "month": "Mar", "total": 48 },
+    { "month": "Apr", "total": 61 },
+    { "month": "May", "total": 55 },
+    { "month": "Jun", "total": 67 },
+    { "month": "Jul", "total": 72 },
+    { "month": "Aug", "total": 65 },
+    { "month": "Sep", "total": 58 },
+    { "month": "Oct", "total": 74 },
+    { "month": "Nov", "total": 69 },
+    { "month": "Dec", "total": 82 }
+  ],
+  "doctorsCount": 6,
+  "patientsCount": 3,
+  "todayAppointments": 2,
+  "todayInscriptions": 1,
+  "allAppointments": 748,
+  "pendingRequests": 3,
+  "canceledAppointments": 12,
+  "scheduledAppointments": 28
+}

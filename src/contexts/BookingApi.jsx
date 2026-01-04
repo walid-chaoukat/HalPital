@@ -1,11 +1,22 @@
 import React, { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuthContext } from "./AuthApi";
-import Cookies from "js-cookie";
+// MOCK: Removed Cookies - not needed
+// import Cookies from "js-cookie";
 import { showToast } from "../ui/Toast";
-import domain from "../backend/domain";
+// MOCK: Removed domain import
+// import domain from "../backend/domain";
 import { useLocation, useNavigate } from "react-router-dom";
+
+// MOCK: Import mock data functions
+import {
+  getMockAppointments,
+  getMockDoctorRequests,
+  mockCreateRequest
+} from "../data/mockData";
+
 const BookingContext = React.createContext();
+
 function BookingApi({ children }) {
   const { userInfos, getCsrfToken, isLogged } = useAuthContext();
   const [appointments, setAppointments] = useState(null);
@@ -17,17 +28,12 @@ function BookingApi({ children }) {
   const [gettingRequests, setGettingRequests] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
+
+  // MOCK: Get appointments now uses mock data
   const getAppointments = async () => {
     setLoading(true);
     try {
-      const response = await fetch(
-        `http://${domain}:8000/appointments/${userInfos.id}`
-      );
-
-      if (!response.ok) {
-        throw new Error("");
-      }
-      const answer = await response.json();
+      const answer = await getMockAppointments(userInfos?.id);
       console.log(answer);
       setAppointments(answer.appointments);
     } catch (err) {
@@ -36,6 +42,8 @@ function BookingApi({ children }) {
       setLoading(false);
     }
   };
+
+  // MOCK: Make appointment now uses mock data
   const makeAppointment = async (doctorId) => {
     if (!isLogged) {
       navigate("/login", { replace: true, state: { from: location } });
@@ -43,18 +51,9 @@ function BookingApi({ children }) {
     }
     setRequestLoading(true);
     try {
-      getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/requests`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify({ doctorId: doctorId }),
-      });
-      if (response.status === 422) {
+      const result = await mockCreateRequest(doctorId);
+      
+      if (result.status === 422) {
         showToast(
           "info",
           t("bookingF.notifications.title"),
@@ -74,18 +73,13 @@ function BookingApi({ children }) {
       setRequestLoading(false);
     }
   };
+
+  // MOCK: Get doctor requests now uses mock data
   const getDoctorRequests = async (doctorId) => {
     setGettingRequests(true);
     try {
-      const response = await fetch(
-        `http://${domain}:8000/requests/${doctorId}`
-      );
-      if (!response.ok) {
-        throw new Error("Resolving requests Problem ~");
-      }
-      const answer = await response.json();
+      const answer = await getMockDoctorRequests(doctorId);
       setRequests(answer.requests);
-
       setLast(answer.requests);
       console.log(answer);
       console.log("Last => ", last);
@@ -95,6 +89,7 @@ function BookingApi({ children }) {
       setGettingRequests(false);
     }
   };
+
   return (
     <BookingContext.Provider
       value={{
@@ -114,5 +109,6 @@ function BookingApi({ children }) {
     </BookingContext.Provider>
   );
 }
+
 export const useBookingContext = () => useContext(BookingContext);
 export default BookingApi;

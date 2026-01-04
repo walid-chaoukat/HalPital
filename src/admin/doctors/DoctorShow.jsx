@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import domain from "../../backend/domain";
+// MOCK: Removed domain import
+// import domain from "../../backend/domain";
 import { useAppContext } from "../../contexts/AppApi";
 import { useAdminContext } from "../../contexts/AdminContext";
+import { getMockDoctorById } from "../../data/mockData";
 
 function DoctorShow() {
   const { id } = useParams();
@@ -11,14 +13,11 @@ function DoctorShow() {
   const { removeUser } = useAdminContext();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
+  // MOCK: Using mock data instead of backend fetch
   useEffect(() => {
     const getDoctor = async () => {
       try {
-        const response = await fetch(`http://${domain}:8000/doctors/${id}`);
-        if (!response.ok) {
-          throw new Error("Bad answer ");
-        }
-        const answer = await response.json();
+        const answer = await getMockDoctorById(id);
         setUser(answer.user);
       } catch (err) {
         console.error(err);
@@ -52,7 +51,7 @@ function DoctorShow() {
                 <div className="h-32 w-32 rounded-full ring-4 ring-white dark:ring-slate-800 overflow-hidden bg-slate-200 dark:bg-slate-700 flex items-center justify-center shadow-lg">
                   {user.profile && user.profile.profilePicture ? (
                     <img
-                      src={`http://${domain}:8000/storage/doctors/${user.profile.profilePicture}`}
+                      src={user.profile.profilePicture}
                       alt={`Dr. ${user.doctor.firstName} ${user.doctor.lastName}`}
                       className="h-full w-full object-cover"
                     />

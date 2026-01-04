@@ -1,13 +1,27 @@
 import React, { useContext, useState } from "react";
-import Cookies from "js-cookie";
+// MOCK: Removed Cookies - not needed for mock
+// import Cookies from "js-cookie";
 
 const AdminContext = React.createContext();
-import domain from "../backend/domain";
+// MOCK: Removed domain import
+// import domain from "../backend/domain";
 import { useAuthContext } from "./AuthApi";
-import { AArrowDown, Cookie } from "lucide-react";
-import { Navigate, useNavigate } from "react-router-dom";
+// MOCK: Removed unused imports
+// import { AArrowDown, Cookie } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { showToast } from "../ui/Toast";
 import { t } from "i18next";
+
+// MOCK: Import mock data functions
+import {
+  getMockRequests,
+  getMockStats,
+  mockApproveRequest,
+  mockRejectRequest,
+  mockDeleteDoctor,
+  mockUpdateDoctor
+} from "../data/mockData";
+
 function AdminApi({ children }) {
   const { getCsrfToken } = useAuthContext();
   const navigate = useNavigate();
@@ -51,14 +65,11 @@ function AdminApi({ children }) {
   const [addingErrors, setAddingErrors] = useState(base);
   const [editingErrors, setEditingErrors] = useState(base);
 
+  // MOCK: Get requests now uses mock data
   const getRequests = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`http://${domain}:8000/requests`);
-      if (!response.ok) {
-        throw new Error("Problem ~");
-      }
-      const answer = await response.json();
+      const answer = await getMockRequests();
       setRequests(answer.requests);
       console.log(answer);
     } catch (err) {
@@ -67,13 +78,11 @@ function AdminApi({ children }) {
       setLoading(false);
     }
   };
+
+  // MOCK: Get stats now uses mock data
   const getStats = async () => {
     try {
-      const response = await fetch(`http://${domain}:8000/charts`);
-      if (!response.ok) {
-        throw new Error("Problem getting stats ~");
-      }
-      const answer = await response.json();
+      const answer = await getMockStats();
       setStats(answer.stats);
       setLabels(answer.stats.map((stat) => stat.month));
       setData(answer.stats.map((stat) => stat.total));
@@ -81,7 +90,7 @@ function AdminApi({ children }) {
       setPatientsCount(answer.patientsCount);
       setTodayAppointments(answer.todayAppointments);
       setTodayInscriptions(answer.todayInscriptions);
-      setAllAppointments(answer.allAppointments);
+      setAllAppointments(answer.allAppointmentsCount);
       setPendingRequests(answer.pendingRequests);
       setCanceledAppointments(answer.canceledAppointments);
       setScheduledAppointments(answer.scheduledAppointments);
@@ -97,21 +106,14 @@ function AdminApi({ children }) {
       setStatLoading(false);
     }
   };
+
+  // MOCK: Approve request now uses mock data
   const handleApproveRequest = async (patientId, doctorId, appointmentDate) => {
     setApproveLoading(true);
     try {
-      getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/requests/approve`, {
-        method: "PUT",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify({ patientId, doctorId, appointmentDate }),
-      });
-      if (response.status === 200) {
+      const result = await mockApproveRequest(patientId, doctorId, appointmentDate);
+      
+      if (result.status === 200) {
         setPendingRequests(
           pendingRequests.filter(
             (request) =>
@@ -122,18 +124,12 @@ function AdminApi({ children }) {
         setFetchDepend(!fetchDepend);
         setScheduledAppointments(scheduledAppointments);
         setErrorMessage(null);
-      }
-      if (response.status === 422) {
-        const answer = await response.json();
         showToast(
-          "info",
+          "success",
           t("admin.appointments.notifications.label"),
-          t("admin.appointments.notifications.exists")
+          t("admin.appointments.notifications.approved")
         );
       }
-
-      const answer = await response.json();
-      console.log(answer);
     } catch (err) {
       console.error(err);
     } finally {
@@ -141,120 +137,78 @@ function AdminApi({ children }) {
     }
   };
 
+  // MOCK: Reject request now uses mock data
   const handleRejectRequest = async (patientId, doctorId, id) => {
-    if (!confirm("This action will delete request permantly!")) {
+    if (!confirm("This action will delete request permanently!")) {
       return;
     }
     setPendingRequests(pendingRequests.filter((request) => request.id !== id));
     try {
-      const response = await fetch(`http://${domain}:8000/requests`, {
-        method: "DELETE",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify({ patientId, doctorId }),
-      });
-      if (!response.ok) {
-        throw new Error("Deleting Problem occured ~");
-      }
-      const answer = await response.json();
-      console.log(answer);
+      await mockRejectRequest(patientId, doctorId);
     } catch (err) {
       console.error(err);
     }
   };
 
+  // MOCK: Complete appointment - mock implementation
   const handleCompleteAppointment = async (patientId, doctorId) => {
     try {
-      const response = await fetch(
-        `http://${domain}:8000/appointments/complete`,
-        {
-          method: "PATCH",
-          credentials: "include",
-          headers: {
-            "Content-Type": "applications/json",
-            Accept: "applications/json",
-            "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-          },
-          body: JSON.stringify({ patientId: patientId, doctorId: doctorId }),
-        }
+      // MOCK: Just log for now, no backend call needed
+      console.log("Appointment completed:", { patientId, doctorId });
+      showToast(
+        "success",
+        t("admin.appointments.notifications.label"),
+        "Appointment marked as completed"
       );
-      if (!response.ok) {
-        throw new Error("Confirming Error");
-      }
     } catch (err) {
       console.error(err);
     }
   };
+
+  // MOCK: Remove user now uses mock data
   const removeUser = async (userID) => {
-    if (!confirm("This action will delete the doctor permantly.")) {
+    if (!confirm("This action will delete the doctor permanently.")) {
       return;
     }
     setDoctors(doctors.filter((user) => user.id != userID));
     try {
-      const response = await fetch(`http://${domain}:8000/doctors/${userID}`, {
-        method: "DELETE",
-        credentials: "include",
-        headers: {
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-      });
-      if (!response.ok) {
-        throw new Error("Failed attempt to delete.");
-      }
-      if (response.status === 200) {
+      const result = await mockDeleteDoctor(userID);
+      if (result.status === 200) {
         navigate("/admin/doctors");
       }
-      const answer = response.json();
-      console.log(answer);
     } catch (err) {
       console.error(err);
-    }
-  };
-  const updateDoctor = async (id, credentials) => {
-    try {
-      setUpdateLoading(true);
-      await getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/api/users/${id}`, {
-        method: "PUT",
-        credentials: "include",
-        headers: {
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: credentials,
-      });
-      if (!response.ok) {
-        throw new Error("Updating problem occured ~");
-      }
-      const answer = await response.json();
-      console.log(answer);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setUpdateLoading(true);
     }
   };
 
+  // MOCK: Update doctor now uses mock data
+  const updateDoctor = async (id, credentials) => {
+    try {
+      setUpdateLoading(true);
+      await mockUpdateDoctor(id, credentials);
+      showToast("success", "Success", "Doctor updated successfully");
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setUpdateLoading(false);
+    }
+  };
+
+  // MOCK: Cancel appointments - mock implementation
   const handleCancelAppointments = async (patientId, doctorId) => {
     try {
-      const response = await fetch(`http://${domain}:8000/appointments`, {
-        method: "DELETE",
-        credentials: "include",
-        headers: {
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify({ patientId: patientId, doctorId: doctorId }),
-      });
-      if (!response.ok) {
-        throw new Error("Something wrong");
-      }
+      // MOCK: Just log for now
+      console.log("Appointment cancelled:", { patientId, doctorId });
+      showToast(
+        "info",
+        t("admin.appointments.notifications.label"),
+        "Appointment cancelled"
+      );
     } catch (err) {
       console.error(err);
     }
   };
+
   return (
     <AdminContext.Provider
       value={{

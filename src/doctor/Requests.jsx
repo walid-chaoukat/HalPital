@@ -3,9 +3,12 @@ import { useBookingContext } from "../contexts/BookingApi";
 import { useAuthContext } from "../contexts/AuthApi";
 import { useAppContext } from "../contexts/AppApi";
 import { useNavigate } from "react-router-dom";
-import Cookies from "js-cookie";
-import domain from "../backend/domain";
+// MOCK: Removed Cookies import - not needed for mock
+// import Cookies from "js-cookie";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../backend/domain";
 import { useTranslation } from "react-i18next";
+import { mockAcceptDoctorRequest, mockDeclineDoctorRequest } from "../data/mockData";
 
 function Requests() {
   const { t } = useTranslation();
@@ -29,20 +32,8 @@ function Requests() {
     );
     try {
       getCsrfToken();
-      const response = await fetch(`http://${domain}:8000/requests`, {
-        method: "PATCH",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify({ patientId }),
-      });
-      if (!response.ok) {
-        throw new Error("Bad answer ~");
-      }
-      const answer = await response.json();
+      // MOCK: Using mock function instead of backend fetch
+      const answer = await mockAcceptDoctorRequest();
       showToast(
         "success",
         t("doctor_requests.notifications.title"),
@@ -69,20 +60,8 @@ function Requests() {
       last.filter((request) => request.patientInfos.patient.id != patientId)
     );
     try {
-      const response = await fetch(`http://${domain}:8000/requests`, {
-        method: "DELETE",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-XSRF-TOKEN": Cookies.get("XSRF-TOKEN"),
-        },
-        body: JSON.stringify({ patientId, doctorId }),
-      });
-      if (!response.ok) {
-        throw new Error("Problem in serve ~");
-      }
-      const answer = await response.json();
+      // MOCK: Using mock function instead of backend fetch
+      const answer = await mockDeclineDoctorRequest();
       showToast(
         "success",
         t("doctor_requests.notifications.title"),
@@ -151,7 +130,7 @@ function Requests() {
                         <img
                           src={
                             request?.patientInfos?.profile?.profilePicture
-                              ? `http://${domain}:8000/storage/patients/${request.patientInfos.profile.profilePicture}`
+                              ? request.patientInfos.profile.profilePicture
                               : "https://i.pinimg.com/736x/83/bc/8b/83bc8b88cf6bc4b4e04d153a418cde62.jpg"
                           }
                           alt={t("doctor_requests.card.profile_alt")}

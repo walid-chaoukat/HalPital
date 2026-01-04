@@ -2,7 +2,8 @@ import React, { useState, useCallback } from "react";
 import { useAdminContext } from "../../contexts/AdminContext";
 import { Link, useNavigate } from "react-router-dom";
 import { debounce } from "lodash";
-import domain from "../../backend/domain";
+// MOCK: Removed domain import - using direct URLs from mock data
+// import domain from "../../backend/domain";
 
 function ManagePatients() {
   const { allPatients, patients, setPatients, removeUser } = useAdminContext();
@@ -202,7 +203,7 @@ function ManagePatients() {
                           <img
                             src={
                               user.profile?.profilePicture
-                                ? `http://${domain}:8000/storage/patients/${user.profile.profilePicture}`
+                                ? user.profile.profilePicture
                                 : "/default-profile.png"
                             }
                             alt={user.patient?.firstName ?? "Patient"}
